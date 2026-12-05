@@ -32,11 +32,11 @@ _24 companies. Open plus Private, out of 200. Scores as of December 5, 2026._
 | 7 | Moonshot AI | 65 | 80 | **145** |
 | 8 | Mistral | 60 | 80 | **140** |
 | 9 | Alibaba | 55 | 70 | **125** |
-| 9 | Google | 50 | 75 | **125** |
-| 11 | Apple | 25 | 95 | **120** |
+| 10 | Apple | 25 | 95 | **120** |
+| 10 | Google | 45 | 75 | **120** |
 | 12 | AMD | 25 | 90 | **115** |
-| 13 | Meta | 45 | 50 | **95** |
-| 13 | Microsoft | 25 | 70 | **95** |
+| 13 | Meta | 55 | 50 | **105** |
+| 14 | Microsoft | 25 | 70 | **95** |
 | 15 | Crusoe | 10 | 80 | **90** |
 | 16 | Cloudflare | 10 | 70 | **80** |
 | 16 | Fireworks AI | 10 | 70 | **80** |
