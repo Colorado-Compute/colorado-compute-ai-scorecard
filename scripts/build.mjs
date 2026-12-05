@@ -27,10 +27,17 @@ function write(rel, text, { committed = true } = {}) {
 }
 
 // 1. The standalone page.
-const sources = (list) =>
-  `<p class="src">Sources: ${list
-    .map((s) => `<a href="${escAttr(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.publisher)}</a>`)
+// One link per source. When one publisher is cited twice, number the links so their names differ.
+const sources = (list) => {
+  const unique = list.filter((s, i) => list.findIndex((o) => o.url === s.url) === i);
+  const label = (s) => {
+    const same = unique.filter((o) => o.publisher === s.publisher);
+    return same.length > 1 ? `${s.publisher} (${same.indexOf(s) + 1})` : s.publisher;
+  };
+  return `<p class="src">Sources: ${unique
+    .map((s) => `<a href="${escAttr(s.url)}" target="_blank" rel="noopener noreferrer">${esc(label(s))}</a>`)
     .join(", ")}</p>`;
+};
 
 const why = (cls, icon, label, n, w, text, list) =>
   `<div><h3><svg class="ic ${cls}"><use href="#${icon}"/></svg>${label} <b>${n}</b></h3><p class="${w}">${esc(text)}</p>${sources(list)}</div>`;
