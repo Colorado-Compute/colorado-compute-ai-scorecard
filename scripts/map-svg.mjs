@@ -13,7 +13,16 @@ function textWidth(text, size) {
 }
 const hit = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
-export function mapSvg(companies, { width = 880, height = 640 } = {}) {
+// One mark per kind of company, centered on (x, y), about r across.
+export function shapePath(shape, x, y, r) {
+  const f = (n) => n.toFixed(1), pts = (list) => list.map(([a, b]) => `${f(x + a * r)},${f(y + b * r)}`).join(" ");
+  if (shape === "square") return { tag: "rect", attrs: `x="${f(x - r * 0.9)}" y="${f(y - r * 0.9)}" width="${f(r * 1.8)}" height="${f(r * 1.8)}" rx="1.5"` };
+  if (shape === "triangle") return { tag: "polygon", attrs: `points="${pts([[0, -1.2], [1.15, 0.85], [-1.15, 0.85]])}"` };
+  if (shape === "diamond") return { tag: "polygon", attrs: `points="${pts([[0, -1.3], [1.3, 0], [0, 1.3], [-1.3, 0]])}"` };
+  return { tag: "circle", attrs: `cx="${f(x)}" cy="${f(y)}" r="${r}"` };
+}
+
+export function mapSvg(companies, kinds, { width = 880, height = 640 } = {}) {
   const W = width, H = height, m = { l: 40, r: 16, t: 34, b: 44 };
   const pw = W - m.l - m.r, ph = H - m.t - m.b, r = 7, fs = 12.5, gap = 1;
   const X = (n) => m.l + (n / 100) * pw, Y = (n) => m.t + (1 - n / 100) * ph;
@@ -27,7 +36,7 @@ export function mapSvg(companies, { width = 880, height = 640 } = {}) {
   const out = [];
   const add = (s) => out.push(s);
 
-  add(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Quadrant map of ${companies.length} AI companies. Right means more open. Up means more private. The lighter the corner, the better.">`);
+  add(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Quadrant map of ${companies.length} AI companies. Right means more open. Up means more private. The lighter the corner, the better. The goal ring is the top right corner. Each kind of company has its own shape.">`);
   add(`<style>text{font-family:${FONT}}.lab{font-weight:600;font-size:${fs}px}.cap{font-weight:600;font-size:12px;opacity:.72}.tick{font-size:11px;fill:${COLORS.axis}}.axt{font-weight:600;font-size:12.5px;fill:${COLORS.inkDark}}</style>`);
   add(`<rect width="${W}" height="${H}" fill="${COLORS.page}"/>`);
   for (const [q, x, y, w, h] of [
@@ -42,6 +51,9 @@ export function mapSvg(companies, { width = 880, height = 640 } = {}) {
   }
   add(`<text class="axt" x="${m.l}" y="18">Private ↑</text>`);
   add(`<text class="axt" x="${R}" y="${H - 8}" text-anchor="end">Open →</text>`);
+  // The goal: fully open and fully private, at the top right corner.
+  add(`<circle cx="${X(100)}" cy="${Y(100)}" r="10" fill="none" stroke="${COLORS.inkDark}" stroke-width="2" stroke-dasharray="3 3"><title>Goal: Open 100, Private 100</title></circle>`);
+  add(`<text class="axt" x="${X(100) - 16}" y="${Y(100) - 10}" text-anchor="end">Goal</text>`);
 
   // Dots. Companies with the same two scores sit side by side.
   const groups = {};
@@ -51,7 +63,7 @@ export function mapSvg(companies, { width = 880, height = 640 } = {}) {
     return { c, x: X(c.open) + (i - (g.length - 1) / 2) * (2 * r + 3), y: Y(c.private) };
   });
   const dots = pts.map((p) => ({ x: p.x - r - 2, y: p.y - r - 2, w: 2 * r + 4, h: 2 * r + 4, p }));
-  const placed = [], blocked = [];
+  const placed = [], blocked = [{ x: X(100) - 12, y: Y(100) - 12, w: 24, h: 24 }];
 
   // Corner captions, moved toward the middle if a dot is in the way.
   for (const [text, right, bottom, z] of [
@@ -107,7 +119,8 @@ export function mapSvg(companies, { width = 880, height = 640 } = {}) {
     }
   }
   for (const p of pts) {
-    add(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${p.c.color}" stroke="#FFFFFF" stroke-width="2"><title>${esc(p.c.name)}: open ${p.c.open}, private ${p.c.private}</title></circle>`);
+    const s = shapePath(kinds[p.c.kind].shape, p.x, p.y, r);
+    add(`<${s.tag} ${s.attrs} fill="${p.c.color}" stroke="#FFFFFF" stroke-width="2"><title>${esc(p.c.name)}, ${esc(kinds[p.c.kind].label.toLowerCase())}: open ${p.c.open}, private ${p.c.private}</title></${s.tag}>`);
   }
   for (const p of pts) {
     if (!p.label) continue;

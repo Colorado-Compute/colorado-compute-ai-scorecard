@@ -2,83 +2,104 @@
 
 **Who controls AI, and who gets it?**
 
-![Quadrant map of AI companies. Right means more open. Up means more private. The lighter the corner, the better.](assets/map.svg)
+![Quadrant map of AI companies. Right means more open. Up means more private. The lighter the corner, the better. The dashed ring at the top right is the goal. Each kind of company has its own shape.](assets/map.svg)
 
-Three scores. Each runs from 0 to 100.
+Two scores. Each adds two halves.
 
-| Score | Question | 0 | 100 |
+| Score | Halves | Out of | Goal |
+|---|---|---:|---|
+| **Freedom formula** | Open + Private | 200 | Open weights and data, on a machine you own |
+| **Who decides** | Votes + Serves | 100 | Many people decide, for everyone |
+
+| Half | Question | Low end | High end |
 |---|---|---|---|
-| **Open** | Can you see it and take it? | Closed weights, closed data | Open weights, open training data, no strings |
-| **Private** | Can you run it where no one watches? | Their servers, and they keep what you type | Your own machine, offline |
-| **Who decides** | Who can overrule the boss? | One person | Many people |
+| **Open**, 0 to 100 | Can you see it and take it? | Closed weights, closed data | Open weights, open training data, no strings |
+| **Private**, 0 to 100 | Can you run it where no one watches? | Their servers, and they keep what you type | Your own machine, offline |
+| **Votes**, 0 to 50 | How many people can overrule the boss? | One person | The public |
+| **Serves**, 0 to 50 | Who must the company serve? | Its owners | Everyone |
 
-The map shows the first two. Added together, out of 200, they are **AI for all**. Who decides is ranked on its own and is not added in.
+The map shows the freedom formula. Who decides is never added in. Our policy: [open weights and open training data](https://github.com/Colorado-Compute/colorado-compute-policies/blob/main/policies/open_weight_transparency_mandate.md). The Weights and Data columns track it.
 
 Live page: [coloradocompute.org/ai-for-all](https://coloradocompute.org/ai-for-all/). How a score is set: [`METHOD.md`](METHOD.md).
 
-## AI for all
+## Freedom formula
 
 <!-- ranking:start -->
-_24 companies. Open plus Private, out of 200. Scores as of December 5, 2026._
+_24 companies. Open plus Private, out of 200. Scores as of December 5, 2026. 10 of 24 in Yours, 0 at the goal._
 
-| Rank | Company | Open | Private | Total |
-|---:|---|---:|---:|---:|
-| 1 | OpenCode | 85 | 90 | **175** |
-| 2 | Nvidia | 85 | 85 | **170** |
-| 3 | DeepSeek | 85 | 80 | **165** |
-| 3 | Thinking Machines | 85 | 80 | **165** |
-| 5 | Z.ai | 75 | 80 | **155** |
-| 6 | Amazon | 70 | 80 | **150** |
-| 7 | Moonshot AI | 65 | 80 | **145** |
-| 8 | Mistral | 60 | 80 | **140** |
-| 9 | Alibaba | 55 | 70 | **125** |
-| 10 | AMD | 30 | 90 | **120** |
-| 10 | Apple | 25 | 95 | **120** |
-| 10 | Google | 45 | 75 | **120** |
-| 13 | Meta | 55 | 50 | **105** |
-| 14 | Microsoft | 25 | 70 | **95** |
-| 15 | Crusoe | 10 | 75 | **85** |
-| 16 | Cloudflare | 25 | 55 | **80** |
-| 16 | OpenAI | 30 | 50 | **80** |
-| 18 | ByteDance | 25 | 50 | **75** |
-| 18 | Oracle | 5 | 70 | **75** |
-| 20 | SpaceX | 20 | 45 | **65** |
-| 21 | Fireworks AI | 10 | 40 | **50** |
-| 22 | Anthropic | 5 | 40 | **45** |
-| 23 | Broadcom | 5 | 5 | **10** |
-| 23 | TSMC | 5 | 5 | **10** |
+| Rank | Company | Kind | Open | Private | Total | Weights | Data |
+|---:|---|---|---:|---:|---:|:---:|:---:|
+| 1 | OpenCode | ◆ Tools | 85 | 90 | **175** | · | · |
+| 2 | Nvidia | ■ Chip makers | 85 | 85 | **170** | ✓ | ◐ |
+| 3 | DeepSeek | ● Model makers | 85 | 80 | **165** | ✓ | ✗ |
+| 3 | Thinking Machines | ● Model makers | 85 | 80 | **165** | ✓ | ✗ |
+| 5 | Z.ai | ● Model makers | 75 | 80 | **155** | ✓ | ✗ |
+| 6 | Amazon | ▲ Clouds | 70 | 80 | **150** | ✓ | ✗ |
+| 7 | Moonshot AI | ● Model makers | 65 | 80 | **145** | ✓ | ✗ |
+| 8 | Mistral | ● Model makers | 60 | 80 | **140** | ✓ | ✗ |
+| 9 | Alibaba | ▲ Clouds | 55 | 70 | **125** | ◐ | ✗ |
+| 10 | AMD | ■ Chip makers | 30 | 90 | **120** | ✓ | ◐ |
+| 10 | Apple | ● Model makers | 25 | 95 | **120** | ◐ | ✗ |
+| 10 | Google | ● Model makers | 45 | 75 | **120** | ◐ | ✗ |
+| 13 | Meta | ● Model makers | 55 | 50 | **105** | ◐ | ✗ |
+| 14 | Microsoft | ▲ Clouds | 25 | 70 | **95** | ◐ | ✗ |
+| 15 | Crusoe | ▲ Clouds | 10 | 75 | **85** | · | · |
+| 16 | Cloudflare | ▲ Clouds | 25 | 55 | **80** | ✓ | ✗ |
+| 16 | OpenAI | ● Model makers | 30 | 50 | **80** | ◐ | ✗ |
+| 18 | ByteDance | ● Model makers | 25 | 50 | **75** | ◐ | ✗ |
+| 18 | Oracle | ▲ Clouds | 5 | 70 | **75** | · | · |
+| 20 | SpaceX | ● Model makers | 20 | 45 | **65** | ◐ | ✗ |
+| 21 | Fireworks AI | ▲ Clouds | 10 | 40 | **50** | · | · |
+| 22 | Anthropic | ● Model makers | 5 | 40 | **45** | ✗ | ✗ |
+| 23 | Broadcom | ■ Chip makers | 5 | 5 | **10** | · | · |
+| 23 | TSMC | ■ Chip makers | 5 | 5 | **10** | · | · |
+
+● Model makers · ■ Chip makers · ▲ Clouds · ◆ Tools. Weights and Data: ✓ open, ◐ partly, ✗ closed, · no model of its own.
 <!-- ranking:end -->
 
 ## Who decides
 
 <!-- decides:start -->
-| Rank | Company | Who decides |
-|---:|---|---:|
-| 1 | Apple | **80** |
-| 2 | Broadcom | **75** |
-| 3 | AMD | **70** |
-| 3 | Microsoft | **70** |
-| 3 | TSMC | **70** |
-| 6 | Amazon | **65** |
-| 6 | Nvidia | **65** |
-| 8 | Alibaba | **40** |
-| 8 | Anthropic | **40** |
-| 10 | Crusoe | **30** |
-| 10 | Fireworks AI | **30** |
-| 10 | OpenAI | **30** |
-| 10 | Z.ai | **30** |
-| 14 | Mistral | **20** |
-| 14 | OpenCode | **20** |
-| 16 | Cloudflare | **15** |
-| 16 | Google | **15** |
-| 18 | Moonshot AI | **10** |
-| 18 | Oracle | **10** |
-| 20 | ByteDance | **5** |
-| 20 | DeepSeek | **5** |
-| 20 | Meta | **5** |
-| 20 | Thinking Machines | **5** |
-| 24 | SpaceX | **2** |
+_Votes plus Serves, out of 100. "?" means who holds the votes is not public._
+
+| Rank | Company | Votes | Serves | Who decides |
+|---:|---|---:|---:|---:|
+| 1 | Anthropic | 20 | 40 | **60** |
+| 1 | OpenAI | 15 | 45 | **60** |
+| 3 | Apple | 40 | 5 | **45** |
+| 4 | Broadcom | 38 | 5 | **43** |
+| 5 | AMD | 35 | 5 | **40** |
+| 5 | Microsoft | 35 | 5 | **40** |
+| 5 | TSMC | 35 | 5 | **40** |
+| 8 | Amazon | 33 | 5 | **38** |
+| 8 | Nvidia | 33 | 5 | **38** |
+| 10 | Alibaba | 20 | 5 | **25** |
+| 11 | Z.ai | 15 | 5 | **20** |
+| 12 | Mistral | 10 | 5 | **15** |
+| 13 | Cloudflare | 8 | 5 | **13** |
+| 13 | Google | 8 | 5 | **13** |
+| 15 | Oracle | 5 | 5 | **10** |
+| 16 | DeepSeek | 3 | 5 | **8** |
+| 16 | Meta | 3 | 5 | **8** |
+| 18 | SpaceX | 1 | 5 | **6** |
+| ? | ByteDance | ? | 5 | **?** |
+| ? | Crusoe | ? | 5 | **?** |
+| ? | Fireworks AI | ? | 5 | **?** |
+| ? | Moonshot AI | ? | 5 | **?** |
+| ? | OpenCode | ? | 5 | **?** |
+| ? | Thinking Machines | ? | 5 | **?** |
 <!-- decides:end -->
+
+## Our ties
+
+<!-- ties:start -->
+| Company | Our tie |
+|---|---|
+| Crusoe | We paid it for GPUs, and we ask the state to pick it. |
+| Cloudflare | Our website runs on it. |
+| Microsoft | Our code lives on its GitHub. |
+| Anthropic | Its Claude drafted the first scores. |
+<!-- ties:end -->
 
 Every number has one sentence of why and at least one named source. All of it lives in [`data/scorecard.json`](data/scorecard.json).
 

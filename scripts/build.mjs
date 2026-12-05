@@ -5,7 +5,7 @@
 // Run: node scripts/build.mjs          (add --check to fail if a committed file is stale)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { bandLabel, esc, escAttr, load, longDate, ranked, rankedByPower, root } from "./lib.mjs";
+import { bandLabel, esc, escAttr, load, longDate, ranked, rankedByPower, root, TICKS } from "./lib.mjs";
 import { mapSvg } from "./map-svg.mjs";
 
 const check = process.argv.includes("--check");
@@ -13,6 +13,13 @@ const data = load();
 const rows = ranked(data.companies);
 const date = longDate(data.updated);
 const stale = [];
+const shapeOf = (c) => data.kinds[c.kind].shape;
+const GLYPH = { circle: "●", square: "■", triangle: "▲", diamond: "◆" };
+const TICK = { yes: "✓", partly: "◐", no: "✗" };
+const TICK_WORD = { yes: "open", partly: "partly open", no: "closed" };
+const top = (key) => data.scores[key].bands.at(-1)[0];
+const yours = data.companies.filter((c) => c.open >= 50 && c.private >= 50).length;
+const atGoal = data.companies.filter((c) => c.open >= top("open") && c.private >= top("private")).length;
 
 function write(rel, text, { committed = true } = {}) {
   const path = join(root, rel);
@@ -42,60 +49,74 @@ const sources = (list) => {
 const why = (cls, icon, label, n, w, text, list) =>
   `<div><h3><svg class="ic ${cls}"><use href="#${icon}"/></svg>${label} <b>${n}</b></h3><p class="${w}">${esc(text)}</p>${sources(list)}</div>`;
 
-const row = (c) => `<details class="row" id="${c.id}" data-op="${c.open}" data-pv="${c.private}" data-c="${c.color}" style="--o:${c.open};--p:${c.private};--c:${c.color}">
-<summary><span class="rk">${c.rank}</span><span class="nm">${esc(c.name)}</span><span class="bar"><i class="op"></i><i class="pv"></i></span><span class="n">${c.open}</span><span class="n">${c.private}</span><span class="tt">${c.total}</span><i class="chev"></i></summary>
+const ticks = (c) =>
+  TICKS.map((k) => {
+    const v = c[k], label = (k === "weights" ? "Weights " : "Training data ") + (v ? TICK_WORD[v] : "not scored, no model of its own");
+    return `<span class="tk${v ? " t-" + v : ""}" role="img" aria-label="${label}" title="${label}">${v ? TICK[v] : "·"}</span>`;
+  }).join("");
+const row = (c) => `<details class="row" id="${c.id}" data-op="${c.open}" data-pv="${c.private}" data-c="${c.color}" data-k="${c.kind}" style="--o:${c.open};--p:${c.private};--c:${c.color}">
+<summary><span class="rk">${c.rank}</span><span class="nm s-${shapeOf(c)}">${esc(c.name)}</span><span class="bar"><i class="op"></i><i class="pv"></i></span><span class="n"><span class="visually-hidden">Open </span>${c.open}</span><span class="n"><span class="visually-hidden">Private </span>${c.private}</span><span class="tt"><span class="visually-hidden">Total </span>${c.total}</span><span class="tks">${ticks(c)}</span><i class="chev"></i></summary>
 <div class="more"><p class="mi">${esc(c.mission)}</p>
 <div class="whys">${why("ai", "i-open", "Open", c.open, "w2", c.open_why, c.sources.open)}
 ${why("ai", "i-laptop", "Private", c.private, "w3", c.private_why, c.sources.private)}</div></div>
 </details>
 `;
 
-const key = (bands, cls) =>
+const key = (bands, cls, max = 100) =>
   bands
     .map(([lo, hi, text]) => {
-      const left = lo === hi ? Math.max(0, lo - 1.5) : lo, width = lo === hi ? 3 : hi - lo;
+      const f = 100 / max, left = lo === hi ? Math.max(0, lo * f - 1.5) : lo * f, width = lo === hi ? 3 : (hi - lo) * f;
       return `<div class="kr"><span class="rng">${bandLabel([lo, hi])}</span><span class="kt ${cls}"><i style="left:${left}%;width:${width}%"></i></span><span class="kd">${esc(text)}</span></div>`;
     })
     .join("");
 
-// Who decides: its own ranking, grouped by band, most shared power at the top.
+// Who decides: its own ranking, Votes plus Serves, one two-part bar per company. Unknown votes show "?" and sort last.
 const power = rankedByPower(data.companies);
-const decides = data.scores.shared_power.bands
-  .map((band, i) => ({ band, n: i + 1 }))
-  .reverse()
-  .map(({ band: [lo, hi, text], n }) => {
-    const here = power.filter((c) => c.shared_power >= lo && c.shared_power <= hi);
-    const head = `    <div class="rung r${n}"><i></i><div class="rl"><b>${bandLabel([lo, hi])}</b><span>${here.length || lo < 85 ? esc(text) : "The public decides"}</span></div>${here.length ? "" : "<em>No company yet</em>"}</div>\n`;
-    const list = here
-      .map(
-        (c) => `    <details class="drow" data-id="${c.id}" style="--s:${c.shared_power};--c:${c.color}">
-<summary><span class="rk">${c.rank}</span><span class="nm">${esc(c.name)}</span><span class="dbar"><i></i></span><span class="tt">${c.shared_power}</span><i class="chev"></i></summary>
-<div class="more"><p class="w1">${esc(c.shared_power_why)}</p>${sources(c.sources.shared_power)}</div>
-</details>\n`,
-      )
-      .join("");
-    return head + list;
+const decides = power
+  .map((c) => {
+    const v = c.votes == null ? "?" : c.votes;
+    return `    <details class="drow" data-id="${c.id}" style="--v:${c.votes ?? 0};--s:${c.serves};--c:${c.color}">
+<summary><span class="rk">${c.rank ?? "?"}</span><span class="nm s-${shapeOf(c)}">${esc(c.name)}</span><span class="dbar${c.votes == null ? " unk" : ""}"><i class="vo"></i><i class="se"></i></span><span class="n"><span class="visually-hidden">Votes </span>${v}</span><span class="n"><span class="visually-hidden">Serves </span>${c.serves}</span><span class="tt"><span class="visually-hidden">Who decides </span>${c.decides ?? "?"}</span><i class="chev"></i></summary>
+<div class="more"><div class="whys">${why("sp", "i-crown", "Votes", v, "w1", c.votes_why, c.sources.votes)}
+${why("sp", "i-many", "Serves", c.serves, "w4", c.serves_why, c.sources.serves)}</div></div>
+</details>\n`;
   })
   .join("");
 
-const top = rows[0];
+const kinds = Object.entries(data.kinds)
+  .map(([k, v]) => `<button type="button" data-kind="${k}" aria-pressed="false"><i class="sh s-${v.shape}" aria-hidden="true"></i>${esc(v.label)}</button>`)
+  .join("");
+const ties = (data.ties ?? [])
+  .map((t) => {
+    const c = data.companies.find((o) => o.id === t.id);
+    return `<li class="tie" style="--c:${c.color}"><b class="s-${shapeOf(c)}">${esc(c.name)}</b>${esc(t.tie)}</li>`;
+  })
+  .join("");
+
+const lead = rows[0];
 const fill = {
   ROWS: rows.map(row).join(""),
   N: String(rows.length),
   DATE: date,
-  KSP: key(data.scores.shared_power.bands, "sp"),
+  KVO: key(data.scores.votes.bands, "sp", 50),
+  KSE: key(data.scores.serves.bands, "sp", 50),
+  KINDS: kinds,
+  SHAPES: JSON.stringify(Object.fromEntries(Object.entries(data.kinds).map(([k, v]) => [k, v.shape]))),
+  TIES: ties,
+  YOURS: String(yours),
+  GOAL: String(atGoal),
   KOP: key(data.scores.open.bands, "ai"),
   KPV: key(data.scores.private.bands, "ai"),
   DECIDES: decides,
-  TOPNAME: esc(top.name),
-  TOPTOT: String(top.total),
-  TOPOP: String(top.open),
-  TOPPV: String(top.private),
-  TOPMI: esc(top.mission),
-  TOPW2: esc(top.open_why),
-  TOPW3: esc(top.private_why),
-  TOPID: top.id,
-  TOPC: top.color,
+  TOPNAME: esc(lead.name),
+  TOPTOT: String(lead.total),
+  TOPOP: String(lead.open),
+  TOPPV: String(lead.private),
+  TOPMI: esc(lead.mission),
+  TOPW2: esc(lead.open_why),
+  TOPW3: esc(lead.private_why),
+  TOPID: lead.id,
+  TOPC: lead.color,
 };
 let page = readFileSync(join(root, "src", "template.html"), "utf8");
 for (const [k, v] of Object.entries(fill)) page = page.replaceAll(`%%${k}%%`, v);
@@ -103,23 +124,31 @@ if (page.includes("%%")) throw new Error("build: a %%PLACEHOLDER%% in src/templa
 write("dist/index.html", page, { committed: false });
 
 // 2. The README picture.
-const map = mapSvg(data.companies);
+const map = mapSvg(data.companies, data.kinds);
 if (map.unlabeled.length) throw new Error("build: no room on the map to label " + map.unlabeled.join(", "));
 write("assets/map.svg", map.svg);
 
-// 3. The two README tables.
+// 3. The README tables.
+const tick = (v) => (v ? TICK[v] : "·");
 const aiTable = [
-  "| Rank | Company | Open | Private | Total |",
-  "|---:|---|---:|---:|---:|",
-  ...rows.map((c) => `| ${c.rank} | ${c.name} | ${c.open} | ${c.private} | **${c.total}** |`),
+  "| Rank | Company | Kind | Open | Private | Total | Weights | Data |",
+  "|---:|---|---|---:|---:|---:|:---:|:---:|",
+  ...rows.map((c) => `| ${c.rank} | ${c.name} | ${GLYPH[shapeOf(c)]} ${data.kinds[c.kind].label} | ${c.open} | ${c.private} | **${c.total}** | ${tick(c.weights)} | ${tick(c.training_data)} |`),
 ].join("\n");
-const powerTable = ["| Rank | Company | Who decides |", "|---:|---|---:|", ...power.map((c) => `| ${c.rank} | ${c.name} | **${c.shared_power}** |`)].join("\n");
+const legend = `${Object.values(data.kinds).map((k) => `${GLYPH[k.shape]} ${k.label}`).join(" · ")}. Weights and Data: ✓ open, ◐ partly, ✗ closed, · no model of its own.`;
+const powerTable = [
+  "| Rank | Company | Votes | Serves | Who decides |",
+  "|---:|---|---:|---:|---:|",
+  ...power.map((c) => `| ${c.rank ?? "?"} | ${c.name} | ${c.votes ?? "?"} | ${c.serves} | **${c.decides ?? "?"}** |`),
+].join("\n");
+const tieTable = ["| Company | Our tie |", "|---|---|", ...(data.ties ?? []).map((t) => `| ${data.companies.find((c) => c.id === t.id).name} | ${t.tie} |`)].join("\n");
 const readmePath = join(root, "README.md");
 if (existsSync(readmePath)) {
   let readme = readFileSync(readmePath, "utf8");
   for (const [name, body] of [
-    ["ranking", `_${rows.length} companies. Open plus Private, out of 200. Scores as of ${date}._\n\n${aiTable}`],
-    ["decides", powerTable],
+    ["ranking", `_${rows.length} companies. Open plus Private, out of 200. Scores as of ${date}. ${yours} of ${rows.length} in Yours, ${atGoal} at the goal._\n\n${aiTable}\n\n${legend}`],
+    ["decides", `_Votes plus Serves, out of 100. "?" means who holds the votes is not public._\n\n${powerTable}`],
+    ["ties", tieTable],
   ]) {
     const START = `<!-- ${name}:start -->`, END = `<!-- ${name}:end -->`;
     const i = readme.indexOf(START), j = readme.indexOf(END);
