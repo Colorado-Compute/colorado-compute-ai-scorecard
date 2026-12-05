@@ -23,8 +23,8 @@ _24 companies. Open plus Private, out of 200. Scores as of December 5, 2026._
 
 | Rank | Company | Open | Private | Total |
 |---:|---|---:|---:|---:|
-| 1 | Nvidia | 95 | 85 | **180** |
-| 2 | OpenCode | 85 | 90 | **175** |
+| 1 | OpenCode | 85 | 90 | **175** |
+| 2 | Nvidia | 85 | 85 | **170** |
 | 3 | DeepSeek | 85 | 80 | **165** |
 | 3 | Thinking Machines | 85 | 80 | **165** |
 | 5 | Z.ai | 75 | 80 | **155** |
@@ -32,18 +32,18 @@ _24 companies. Open plus Private, out of 200. Scores as of December 5, 2026._
 | 7 | Moonshot AI | 65 | 80 | **145** |
 | 8 | Mistral | 60 | 80 | **140** |
 | 9 | Alibaba | 55 | 70 | **125** |
+| 10 | AMD | 30 | 90 | **120** |
 | 10 | Apple | 25 | 95 | **120** |
 | 10 | Google | 45 | 75 | **120** |
-| 12 | AMD | 25 | 90 | **115** |
 | 13 | Meta | 55 | 50 | **105** |
 | 14 | Microsoft | 25 | 70 | **95** |
-| 15 | Crusoe | 10 | 80 | **90** |
-| 16 | Cloudflare | 10 | 70 | **80** |
-| 16 | Fireworks AI | 10 | 70 | **80** |
+| 15 | Crusoe | 10 | 75 | **85** |
+| 16 | Cloudflare | 25 | 55 | **80** |
 | 16 | OpenAI | 30 | 50 | **80** |
-| 19 | ByteDance | 25 | 50 | **75** |
-| 19 | Oracle | 5 | 70 | **75** |
-| 21 | SpaceX | 20 | 45 | **65** |
+| 18 | ByteDance | 25 | 50 | **75** |
+| 18 | Oracle | 5 | 70 | **75** |
+| 20 | SpaceX | 20 | 45 | **65** |
+| 21 | Fireworks AI | 10 | 40 | **50** |
 | 22 | Anthropic | 5 | 40 | **45** |
 | 23 | Broadcom | 5 | 5 | **10** |
 | 23 | TSMC | 5 | 5 | **10** |
@@ -60,7 +60,7 @@ _24 companies. Open plus Private, out of 200. Scores as of December 5, 2026._
 | 3 | Microsoft | **70** |
 | 3 | TSMC | **70** |
 | 6 | Amazon | **65** |
-| 7 | Nvidia | **50** |
+| 6 | Nvidia | **65** |
 | 8 | Alibaba | **40** |
 | 8 | Anthropic | **40** |
 | 10 | Crusoe | **30** |
@@ -69,10 +69,10 @@ _24 companies. Open plus Private, out of 200. Scores as of December 5, 2026._
 | 10 | Z.ai | **30** |
 | 14 | Mistral | **20** |
 | 14 | OpenCode | **20** |
-| 14 | Oracle | **20** |
-| 17 | Cloudflare | **15** |
-| 17 | Google | **15** |
-| 19 | Moonshot AI | **10** |
+| 16 | Cloudflare | **15** |
+| 16 | Google | **15** |
+| 18 | Moonshot AI | **10** |
+| 18 | Oracle | **10** |
 | 20 | ByteDance | **5** |
 | 20 | DeepSeek | **5** |
 | 20 | Meta | **5** |
