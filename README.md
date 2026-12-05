@@ -26,25 +26,25 @@ _24 companies. Open plus Private, out of 200. Scores as of December 5, 2026._
 | 1 | Nvidia | 95 | 85 | **180** |
 | 2 | OpenCode | 85 | 90 | **175** |
 | 3 | DeepSeek | 85 | 80 | **165** |
-| 4 | Thinking Machines | 75 | 80 | **155** |
-| 4 | Z.ai | 75 | 80 | **155** |
+| 3 | Thinking Machines | 85 | 80 | **165** |
+| 5 | Z.ai | 75 | 80 | **155** |
 | 6 | Amazon | 70 | 80 | **150** |
 | 7 | Moonshot AI | 65 | 80 | **145** |
 | 8 | Mistral | 60 | 80 | **140** |
-| 9 | Alibaba | 50 | 70 | **120** |
-| 9 | Apple | 25 | 95 | **120** |
-| 11 | AMD | 25 | 90 | **115** |
-| 12 | Google | 45 | 60 | **105** |
-| 13 | Meta | 50 | 50 | **100** |
-| 14 | Crusoe | 10 | 75 | **85** |
-| 15 | Cloudflare | 10 | 70 | **80** |
-| 15 | Fireworks AI | 10 | 70 | **80** |
-| 15 | OpenAI | 30 | 50 | **80** |
-| 18 | Microsoft | 25 | 50 | **75** |
-| 19 | Anthropic | 5 | 40 | **45** |
-| 20 | ByteDance | 10 | 25 | **35** |
-| 20 | SpaceX | 10 | 25 | **35** |
-| 22 | Oracle | 5 | 10 | **15** |
+| 9 | Alibaba | 55 | 70 | **125** |
+| 9 | Google | 50 | 75 | **125** |
+| 11 | Apple | 25 | 95 | **120** |
+| 12 | AMD | 25 | 90 | **115** |
+| 13 | Meta | 45 | 50 | **95** |
+| 13 | Microsoft | 25 | 70 | **95** |
+| 15 | Crusoe | 10 | 80 | **90** |
+| 16 | Cloudflare | 10 | 70 | **80** |
+| 16 | Fireworks AI | 10 | 70 | **80** |
+| 16 | OpenAI | 30 | 50 | **80** |
+| 19 | ByteDance | 25 | 50 | **75** |
+| 19 | Oracle | 5 | 70 | **75** |
+| 21 | SpaceX | 20 | 45 | **65** |
+| 22 | Anthropic | 5 | 40 | **45** |
 | 23 | Broadcom | 5 | 5 | **10** |
 | 23 | TSMC | 5 | 5 | **10** |
 <!-- ranking:end -->

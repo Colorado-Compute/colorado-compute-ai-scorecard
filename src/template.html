@@ -155,6 +155,7 @@ h1{font-size:clamp(26px,4.2vw,38px);line-height:1.08;font-weight:700;letter-spac
       <div class="tip" id="tip" hidden></div>
     </div>
     <div class="lg" aria-hidden="true"><span>Worse</span><i class="l-lo"></i><i class="l-mid"></i><i class="l-hi"></i><span>Better</span></div>
+    <dl class="cn"><div><dt>Yours</dt><dd>Open, and you can run it in private</dd></div><div><dt>Sealed</dt><dd>Private, but not open</dd></div><div><dt>Locked</dt><dd>Closed, and on their servers</dd></div><div><dt>Exposed</dt><dd>Open, but not private. No one yet.</dd></div></dl>
   </div>
   <aside class="panel card" aria-live="polite">
     <p class="k" id="c-rank">Rank 1 of %%N%%</p>
@@ -198,6 +199,7 @@ h1{font-size:clamp(26px,4.2vw,38px);line-height:1.08;font-weight:700;letter-spac
 .bar i{display:block;height:100%}
 .bar .op{width:calc(var(--o)*.5%);background:var(--ai);border-right:2px solid var(--surface)}
 .bar .pv{width:calc(var(--p)*.5%);background:var(--ai2);border-radius:0 4px 4px 0}
+.cn{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px;margin:12px 4px 2px;font-size:12.5px}.cn div{display:flex;gap:6px}.cn dt{font-weight:600}.cn dd{margin:0;color:var(--ink2)}
 .dbar{display:block;height:12px;background:var(--line);border-radius:0 4px 4px 0}
 .dbar i{display:block;height:100%;width:calc(var(--s)*1%);background:var(--sp);border-radius:0 4px 4px 0}
 .chev{width:7px;height:7px;border-right:1.5px solid var(--ink2);border-bottom:1.5px solid var(--ink2);transform:rotate(-45deg);transition:transform .15s}
@@ -349,8 +351,8 @@ function draw(){
   const groups={};D.forEach(d=>{(groups[d.op+'|'+d.pv]=groups[d.op+'|'+d.pv]||[]).push(d)});
   PTS=D.map(d=>{const g=groups[d.op+'|'+d.pv],i=g.indexOf(d);return{d,x:X(d.op)+(i-(g.length-1)/2)*(2*r+3),y:Y(d.pv)}});
   const dots=PTS.map(p=>({x:p.x-r-2,y:p.y-r-2,w:2*r+4,h:2*r+4,p})),placed=[],obs=[],isz=small?14:16;
-  [['Closed, but private',0,0,'mid'],['Goal',1,0,'hi'],['Closed and watched',0,1,'lo'],['Open, but watched',1,1,'mid']].forEach(([t,right,bottom,z])=>{
-    const goal=t==='Goal',k=(goal?' g':'')+' z-'+z;
+  [['Sealed',0,0,'mid'],['Yours',1,0,'hi'],['Locked',0,1,'lo'],['Exposed',1,1,'mid']].forEach(([t,right,bottom,z])=>{
+    const goal=t==='Yours',k=(goal?' g':'')+' z-'+z;
     cv.font=(goal?'600 ':'500 ')+(fs-1)+'px '+fam;const w=cv.measureText(t).width,y=bottom?B-8-isz:m.t+8;
     for(const inner of [0,1]){
       const x0=inner?(right?X5+9:X5-9-w):(right?R-8-w:m.l+8),bx={x:x0-3,y:y-3,w:w+6,h:isz+6};

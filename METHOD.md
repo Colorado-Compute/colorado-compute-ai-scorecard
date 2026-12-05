@@ -26,6 +26,8 @@ Can you see the model and take it with you?
 
 Evidence that counts: published weights, the license terms, and whether the training data and code are published too. Open training data is rare, so it earns the top band.
 
+A company with no model of its own is scored on the AI software it makes.
+
 ## Private
 
 Can you run it where no one else can watch?
@@ -36,7 +38,7 @@ Can you run it where no one else can watch?
 | 20 to 30 | Their servers only, and they keep or use what you type |
 | 35 to 45 | Their servers only, but you can opt out or pay for no retention |
 | 50 to 65 | Hosted main product, plus a smaller model you can run yourself |
-| 70 to 80 | Open weights or a private rental, with your data kept out of reach |
+| 70 to 80 | Open weights, or a private cloud anyone can rent |
 | 85 to 100 | Runs on a machine you own, offline |
 
 The ladder, best first:
@@ -50,6 +52,15 @@ The ladder, best first:
 | 5. A hosted service that keeps your data | Default retention, human review or ad targeting |
 
 Chip makers and clouds are scored on the means they give people to run a model in private, even when the model is not theirs.
+
+## The four corners of the map
+
+| Corner | Name | Meaning |
+|---|---|---|
+| Top right | **Yours** | Open, and you can run it in private |
+| Top left | **Sealed** | Private, but not open |
+| Bottom left | **Locked** | Closed, and on their servers |
+| Bottom right | **Exposed** | Open, but not private. No one yet, because open weights can always be run in private. |
 
 ## Who decides
 

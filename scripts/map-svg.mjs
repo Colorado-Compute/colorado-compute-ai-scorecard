@@ -55,10 +55,10 @@ export function mapSvg(companies, { width = 880, height = 640 } = {}) {
 
   // Corner captions, moved toward the middle if a dot is in the way.
   for (const [text, right, bottom, z] of [
-    ["Closed, but private", 0, 0, "mid"],
-    ["Goal", 1, 0, "hi"],
-    ["Closed and watched", 0, 1, "lo"],
-    ["Open, but watched", 1, 1, "mid"],
+    ["Sealed", 0, 0, "mid"],
+    ["Yours", 1, 0, "hi"],
+    ["Locked", 0, 1, "lo"],
+    ["Exposed", 1, 1, "mid"],
   ]) {
     const w = textWidth(text, 12), y = bottom ? B - 12 : m.t + 20;
     for (const inner of [0, 1]) {
