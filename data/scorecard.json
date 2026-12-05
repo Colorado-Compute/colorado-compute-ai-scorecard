@@ -619,7 +619,7 @@
       "open": 85,
       "private": 85,
       "mission": "Nvidia designs the chips and software that much of AI is trained and run on.",
-      "shared_power_why": "In November 2026 the board accepted its chief executive's resignation, named its first chair, then voted unanimously to reinstate him 11 days later, after input from senior U.S. government officials.",
+      "shared_power_why": "In November 2026 the board accepted its chief executive's resignation, named its first chair, then voted unanimously to reinstate him 11 days later.",
       "open_why": "It publishes its Nemotron 3 Ultra model with weights, code, recipes and much of its training data under the permissive OpenMDW license.",
       "private_why": "It sells DGX Spark, a desktop computer that runs open models of up to 200 billion parameters locally, and four linked units run models of up to 700 billion.",
       "sources": {
@@ -1301,7 +1301,7 @@
       "id": "oracle",
       "name": "Oracle",
       "color": "#C74634",
-      "shared_power": 20,
+      "shared_power": 10,
       "open": 5,
       "private": 70,
       "mission": "Oracle builds AI data centers and rents them, above all to one large AI lab.",

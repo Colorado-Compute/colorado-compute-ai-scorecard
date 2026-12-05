@@ -69,10 +69,10 @@ _24 companies. Open plus Private, out of 200. Scores as of December 5, 2026._
 | 10 | Z.ai | **30** |
 | 14 | Mistral | **20** |
 | 14 | OpenCode | **20** |
-| 14 | Oracle | **20** |
-| 17 | Cloudflare | **15** |
-| 17 | Google | **15** |
-| 19 | Moonshot AI | **10** |
+| 16 | Cloudflare | **15** |
+| 16 | Google | **15** |
+| 18 | Moonshot AI | **10** |
+| 18 | Oracle | **10** |
 | 20 | ByteDance | **5** |
 | 20 | DeepSeek | **5** |
 | 20 | Meta | **5** |
