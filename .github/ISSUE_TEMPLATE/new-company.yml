@@ -1,0 +1,33 @@
+name: Add a company
+description: A company that shapes who controls AI or who gets it
+title: "[new] "
+labels: ["new company"]
+body:
+  - type: input
+    id: company
+    attributes:
+      label: Company
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs here
+      description: One or two sentences
+    validations:
+      required: true
+  - type: textarea
+    id: open
+    attributes:
+      label: Can people see its model and take it?
+      description: Weights, license, training data. What you know, with a link.
+  - type: textarea
+    id: private
+    attributes:
+      label: Can people run it in private?
+      description: On their own machine, a private rental, or only on its servers. What you know, with a link.
+  - type: textarea
+    id: power
+    attributes:
+      label: Who holds the votes?
+      description: What you know, with a link.

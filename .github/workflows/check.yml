@@ -1,0 +1,34 @@
+name: check
+
+# Runs on every pull request and on main. Two steps, no installs:
+# the data file must be valid, and the generated map and table must be current.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
+        with:
+          node-version: 22
+      - name: Check the data
+        run: node scripts/validate.mjs
+      - name: Check the map and table are current
+        run: node scripts/build.mjs --check
+      - name: Build the page
+        run: node scripts/build.mjs

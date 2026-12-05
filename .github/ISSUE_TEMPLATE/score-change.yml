@@ -1,0 +1,47 @@
+name: Change a score or a sentence
+description: A number or a sentence is wrong or out of date
+title: "[score] "
+labels: ["score"]
+body:
+  - type: input
+    id: company
+    attributes:
+      label: Company
+    validations:
+      required: true
+  - type: dropdown
+    id: score
+    attributes:
+      label: Which score
+      options:
+        - Open
+        - Private
+        - Who decides
+        - More than one
+        - The mission sentence
+    validations:
+      required: true
+  - type: input
+    id: number
+    attributes:
+      label: The number you would give
+      description: A whole number inside a band in METHOD.md
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: One or two sentences. Facts only.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: One link per line. Company filings and terms first, then major news outlets.
+    validations:
+      required: true
+  - type: input
+    id: tie
+    attributes:
+      label: Do you work for or invest in this company?
+      description: Staff are welcome. Just say so.

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How a score is set
+    url: https://github.com/Colorado-Compute/colorado-compute-ai-scorecard/blob/main/METHOD.md
+    about: The key for both scores and the rules for evidence
+  - name: See the live page
+    url: https://coloradocompute.org/ai-for-all/
+    about: The map and the ranking on the Colorado Compute site
