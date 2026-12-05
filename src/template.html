@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Plan: pictures first. A goal strip, two picture scales, then the quadrant map as the hero beside a detail card, then bars. Blue is shared power, gold is AI for all. The map sits on a light scale: the goal corner is lit, the worst corner is dark. Dots wear each company color. Sentences appear only on tap. */
-:root{--plane:#f4f5f8;--surface:#ffffff;--ink:#14171c;--ink2:#5b6370;--line:#e3e6eb;--axis:#bfc5ce;--wash:#eef1f5;--sp:#257de0;--ai:#c58700;--sp-t:#d5e6fb;--ai-t:#f6e7bd;--q-hi:#fff3c4;--q-mid:#cdd3de;--q-lo:#1e2430;--q-hi-ink:#14171c;--q-mid-ink:#14171c;--q-lo-ink:#eef0f4;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--plane:#0b0d10;--surface:#16191e;--ink:#eceef2;--ink2:#9aa1ad;--line:#2a2f37;--axis:#4a515c;--wash:#1e2229;--sp:#338ced;--ai:#c79410;--sp-t:#17304f;--ai-t:#3f3410;--q-hi:#f5e8b0;--q-mid:#2c323d;--q-lo:#030405;--q-hi-ink:#14171c;--q-mid-ink:#eceef2;--q-lo-ink:#eceef2;color-scheme:dark}}
-:root[data-theme="dark"]{--plane:#0b0d10;--surface:#16191e;--ink:#eceef2;--ink2:#9aa1ad;--line:#2a2f37;--axis:#4a515c;--wash:#1e2229;--sp:#338ced;--ai:#c79410;--sp-t:#17304f;--ai-t:#3f3410;--q-hi:#f5e8b0;--q-mid:#2c323d;--q-lo:#030405;--q-hi-ink:#14171c;--q-mid-ink:#eceef2;--q-lo-ink:#eceef2;color-scheme:dark}
+:root{--plane:#f4f5f8;--surface:#ffffff;--ink:#14171c;--ink2:#5b6370;--line:#e3e6eb;--axis:#bfc5ce;--wash:#eef1f5;--sp:#257de0;--ai:#c58700;--ai2:#7a5200;--sp-t:#d5e6fb;--ai-t:#f6e7bd;--q-hi:#fff3c4;--q-mid:#cdd3de;--q-lo:#1e2430;--q-hi-ink:#14171c;--q-mid-ink:#14171c;--q-lo-ink:#eef0f4;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--plane:#0b0d10;--surface:#16191e;--ink:#eceef2;--ink2:#9aa1ad;--line:#2a2f37;--axis:#4a515c;--wash:#1e2229;--sp:#338ced;--ai:#c79410;--ai2:#f0d27a;--sp-t:#17304f;--ai-t:#3f3410;--q-hi:#f5e8b0;--q-mid:#2c323d;--q-lo:#030405;--q-hi-ink:#14171c;--q-mid-ink:#eceef2;--q-lo-ink:#eceef2;color-scheme:dark}}
+:root[data-theme="dark"]{--plane:#0b0d10;--surface:#16191e;--ink:#eceef2;--ink2:#9aa1ad;--line:#2a2f37;--axis:#4a515c;--wash:#1e2229;--sp:#338ced;--ai:#c79410;--ai2:#f0d27a;--sp-t:#17304f;--ai-t:#3f3410;--q-hi:#f5e8b0;--q-mid:#2c323d;--q-lo:#030405;--q-hi-ink:#14171c;--q-mid-ink:#eceef2;--q-lo-ink:#eceef2;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--plane);color:var(--ink);font:400 15px/1.5 var(--body)}
@@ -74,10 +74,8 @@ h1{font-size:clamp(26px,4.2vw,38px);line-height:1.08;font-weight:700;letter-spac
       <div class="tile ai"><svg class="ic"><use href="#i-open"/></svg>Open</div>
       <span class="op">+</span>
       <div class="tile ai"><svg class="ic"><use href="#i-laptop"/></svg>Private</div>
-      <span class="op">+</span>
-      <div class="tile sp"><svg class="ic"><use href="#i-many"/></svg>Many decide</div>
       <span class="op">=</span>
-      <div class="tile win"><svg class="ic"><use href="#i-sun"/></svg>AI in good hands</div>
+      <div class="tile win"><svg class="ic"><use href="#i-sun"/></svg>AI for all</div>
     </div>
   </div>
   <div class="scales">
@@ -153,7 +151,7 @@ h1{font-size:clamp(26px,4.2vw,38px);line-height:1.08;font-weight:700;letter-spac
 <section class="wrap map" id="map">
   <div class="panel chart">
     <div class="plot" id="plot">
-      <svg id="svg" role="group" aria-label="Quadrant map of %%N%% companies. Right means more open. Up means more private. Both run from 0 to 100. The lighter the corner, the better. Every value also appears in the ranking below."></svg>
+      <svg id="svg" role="group" aria-label="Quadrant map of %%N%% companies. Right means more open. Up means more private. Both run from 0 to 100. The lighter the corner, the better. Every value also appears in the ranking below. Who decides has its own ranking further down."></svg>
       <div class="tip" id="tip" hidden></div>
     </div>
     <div class="lg" aria-hidden="true"><span>Worse</span><i class="l-lo"></i><i class="l-mid"></i><i class="l-hi"></i><span>Better</span></div>
@@ -170,15 +168,9 @@ h1{font-size:clamp(26px,4.2vw,38px);line-height:1.08;font-weight:700;letter-spac
       <div class="ml"><span><svg class="ic ai"><use href="#i-laptop"/></svg>Private</span><b id="c-pv">%%TOPPV%%</b></div>
       <div class="mt ai"><i id="m-pv" style="width:%%TOPPV%%%"></i></div>
     </div>
-    <div class="meter">
-      <div class="ml"><span><svg class="ic sp"><use href="#i-many"/></svg>Who decides</span><b id="c-sp">%%TOPSP%%</b></div>
-      <div class="mt sp"><i id="m-sp" style="width:%%TOPSP%%%"></i></div>
-    </div>
-    <p class="sum"><b id="c-ai">%%TOPAI%%</b> AI for all, the average of Open and Private, plus <b id="c-sp2">%%TOPSP%%</b> Who decides.</p>
     <p class="mi" id="c-mi">%%TOPMI%%</p>
     <p class="w"><svg class="ic ai"><use href="#i-open"/></svg><span id="c-w2">%%TOPW2%%</span></p>
     <p class="w"><svg class="ic ai"><use href="#i-laptop"/></svg><span id="c-w3">%%TOPW3%%</span></p>
-    <p class="w"><svg class="ic sp"><use href="#i-many"/></svg><span id="c-w1">%%TOPW1%%</span></p>
   </aside>
 </section>
 
@@ -192,7 +184,7 @@ h1{font-size:clamp(26px,4.2vw,38px);line-height:1.08;font-weight:700;letter-spac
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
 .seg button:not([aria-pressed="true"]):hover{color:var(--ink)}
 .list{margin-top:10px;overflow:hidden}
-.row summary,.rowh{display:grid;grid-template-columns:22px minmax(92px,150px) minmax(0,1fr) 30px 30px 30px 44px 12px;gap:10px;align-items:center;padding:0 16px;list-style:none;cursor:pointer;min-height:40px}
+.row summary,.rowh{display:grid;grid-template-columns:22px minmax(92px,150px) minmax(0,1fr) 34px 34px 44px 12px;gap:10px;align-items:center;padding:0 16px;list-style:none;cursor:pointer;min-height:40px}
 .row{border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
 .row summary::-webkit-details-marker{display:none}
@@ -204,8 +196,10 @@ h1{font-size:clamp(26px,4.2vw,38px);line-height:1.08;font-weight:700;letter-spac
 .tt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .bar{display:flex;height:12px;background:var(--line);border-radius:0 4px 4px 0}
 .bar i{display:block;height:100%}
-.bar .sp{width:calc(var(--s)*.5%);background:var(--sp);border-right:2px solid var(--surface)}
-.bar .ai{width:calc(var(--a)*.5%);background:var(--ai);border-radius:0 4px 4px 0}
+.bar .op{width:calc(var(--o)*.5%);background:var(--ai);border-right:2px solid var(--surface)}
+.bar .pv{width:calc(var(--p)*.5%);background:var(--ai2);border-radius:0 4px 4px 0}
+.dbar{display:block;height:12px;background:var(--line);border-radius:0 4px 4px 0}
+.dbar i{display:block;height:100%;width:calc(var(--s)*1%);background:var(--sp);border-radius:0 4px 4px 0}
 .chev{width:7px;height:7px;border-right:1.5px solid var(--ink2);border-bottom:1.5px solid var(--ink2);transform:rotate(-45deg);transition:transform .15s}
 .row[open] .chev,.how[open] .chev{transform:rotate(45deg)}
 .more{padding:6px 16px 16px 48px}
@@ -223,14 +217,22 @@ h1{font-size:clamp(26px,4.2vw,38px);line-height:1.08;font-weight:700;letter-spac
 .rt{padding:0 16px 8px;font:600 13px var(--body)}
 .rowh{gap:10px;align-items:center;padding:8px 16px;font-size:11.5px;color:var(--ink2);border-bottom:1px solid var(--line)}
 .rowh span{text-align:right}.rowh .bk{text-align:left;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
-.rowh .bk i{width:9px;height:9px;border-radius:2px;flex:none}.rowh .bk i.sp{background:var(--sp)}.rowh .bk i.ai{background:var(--ai);margin-left:6px}
+.rowh .bk i{width:9px;height:9px;border-radius:2px;flex:none}.rowh .bk i.op{background:var(--ai)}.rowh .bk i.pv{background:var(--ai2);margin-left:6px}
 .rowh .ic{width:14px;height:14px;color:var(--ink2);vertical-align:-2px}
 .ladder{margin-top:20px}
 .sub{color:var(--ink2);font-size:13.5px}
 .rungs{margin-top:10px;overflow:hidden}
-.rung{display:grid;grid-template-columns:8px minmax(150px,230px) minmax(0,1fr);gap:14px;align-items:center;padding:10px 16px 10px 0;border-bottom:1px solid var(--line);min-height:52px}
+.rung{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 16px 8px 0;border-bottom:1px solid var(--line);min-height:44px;background:var(--wash)}
+.rung em{color:var(--ink2);font-size:13px;font-style:normal}
+.rl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.drow{border-bottom:1px solid var(--line)}.drow:last-child{border-bottom:0}
+.drow summary{display:grid;grid-template-columns:22px minmax(92px,150px) minmax(0,1fr) 44px 12px;gap:10px;align-items:center;padding:0 16px;list-style:none;cursor:pointer;min-height:40px}
+.drow summary::-webkit-details-marker{display:none}
+.drow summary:hover{background:var(--wash)}
+.drow[open] .chev{transform:rotate(45deg)}
+.drow .more p{color:var(--ink2);font-size:13.5px;max-width:72ch}
 .rung:last-child{border-bottom:0}
-.rung>i{align-self:stretch;margin:-10px 0}
+.rung>i{align-self:stretch;margin:-8px 0}
 .rung.r6>i{background:var(--q-hi)}.rung.r5>i{background:color-mix(in oklab,var(--q-hi) 55%,var(--q-mid))}.rung.r4>i{background:var(--q-mid)}
 .rung.r3>i{background:color-mix(in oklab,var(--q-mid) 60%,var(--q-lo))}.rung.r2>i{background:color-mix(in oklab,var(--q-mid) 25%,var(--q-lo))}.rung.r1>i{background:var(--q-lo)}
 .rl b{display:block;font:600 13px var(--body);font-variant-numeric:tabular-nums}
@@ -244,7 +246,7 @@ h1{font-size:clamp(26px,4.2vw,38px);line-height:1.08;font-weight:700;letter-spac
 .sum{font-size:12.5px;color:var(--ink2);margin-top:10px}.sum b{color:var(--ink);font-variant-numeric:tabular-nums}
 .note{padding:0 16px 14px;font-size:13px;color:var(--ink2)}
 .how{margin-top:12px}
-@media (max-width:560px){.rung{grid-template-columns:8px minmax(0,1fr);gap:6px 12px}.rung .rc{grid-column:2}}
+@media (max-width:560px){.rung{gap:6px 12px}}
 .how summary{cursor:pointer;padding:12px 16px;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .how summary::-webkit-details-marker{display:none}
 .anch{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px 32px;padding:2px 16px 18px}
@@ -255,26 +257,25 @@ h1{font-size:clamp(26px,4.2vw,38px);line-height:1.08;font-weight:700;letter-spac
 .kt i{position:absolute;top:0;bottom:0;border-radius:4px}
 .kt.sp i{background:var(--sp)}.kt.ai i{background:var(--ai)}
 .kd{color:var(--ink2)}
-@media (max-width:560px){.row summary,.rowh{grid-template-columns:20px minmax(88px,104px) minmax(0,1fr) 36px 10px;gap:8px;padding-left:12px;padding-right:12px}.n,.rowh span:nth-child(4),.rowh span:nth-child(5),.rowh span:nth-child(6){display:none}.more{padding:6px 12px 14px}.seg button span{display:none}}
+@media (max-width:560px){.row summary,.rowh{grid-template-columns:20px minmax(88px,104px) minmax(0,1fr) 36px 10px;gap:8px;padding-left:12px;padding-right:12px}.n,.rowh span:nth-child(4),.rowh span:nth-child(5){display:none}.drow summary{grid-template-columns:20px minmax(88px,104px) minmax(0,1fr) 36px 10px;gap:8px;padding-left:12px;padding-right:12px}.more{padding:6px 12px 14px}.seg button span{display:none}}
 </style>
-<section class="wrap ladder" id="decides">
-  <div class="rh"><h2>Who decides</h2><span class="sub">Who can overrule the boss? The higher the rung, the more people share the power.</span></div>
-  <div class="panel rungs">
-%%LADDER%%  </div>
-</section>
-
 <section class="wrap rank" id="ranking">
   <div class="rh">
-    <h2>Ranking</h2>
+    <h2>AI for all</h2><span class="sub">Open plus Private, out of 200.</span>
     <div class="seg" role="group" aria-label="Sort by">
       <button type="button" data-k="tot" aria-pressed="true">Total</button>
       <button type="button" data-k="op" aria-pressed="false" aria-label="Sort by open"><svg class="ic"><use href="#i-open"/></svg><span>Open</span></button>
       <button type="button" data-k="pv" aria-pressed="false" aria-label="Sort by private"><svg class="ic"><use href="#i-laptop"/></svg><span>Private</span></button>
-      <button type="button" data-k="sp" aria-pressed="false" aria-label="Sort by who decides"><svg class="ic"><use href="#i-many"/></svg><span>Who decides</span></button>
     </div>
   </div>
-  <div class="panel list"><div class="rowh" aria-hidden="true"><span></span><span></span><span class="bk"><i class="sp"></i>Who decides<i class="ai"></i>AI for all</span><span><svg class="ic"><use href="#i-open"/></svg></span><span><svg class="ic"><use href="#i-laptop"/></svg></span><span><svg class="ic"><use href="#i-many"/></svg></span><span>Total</span><span></span></div><div id="rows">
+  <div class="panel list"><div class="rowh" aria-hidden="true"><span></span><span></span><span class="bk"><i class="op"></i>Open<i class="pv"></i>Private</span><span><svg class="ic"><use href="#i-open"/></svg></span><span><svg class="ic"><use href="#i-laptop"/></svg></span><span>Total</span><span></span></div><div id="rows">
 %%ROWS%%  </div></div>
+</section>
+
+<section class="wrap ladder" id="decides">
+  <div class="rh"><h2>Who decides</h2><span class="sub">Who can overrule the boss? Ranked on its own, not added to the score.</span></div>
+  <div class="panel rungs">
+%%DECIDES%%  </div>
   <details class="panel how" id="method">
     <summary>How the numbers were set<i class="chev"></i></summary>
     <div class="anch">
@@ -282,7 +283,7 @@ h1{font-size:clamp(26px,4.2vw,38px);line-height:1.08;font-weight:700;letter-spac
       <div><h3><svg class="ic ai"><use href="#i-laptop"/></svg>Private</h3>%%KPV%%</div>
       <div><h3><svg class="ic sp"><use href="#i-many"/></svg>Who decides</h3>%%KSP%%</div>
     </div>
-    <p class="note">AI for all is the average of Open and Private. The total, out of 200, is AI for all plus Who decides.</p>
+    <p class="note">AI for all adds Open and Private, out of 200. Who decides is ranked on its own and is not added in.</p>
   </details>
 </section>
 
@@ -300,22 +301,21 @@ h1{font-size:clamp(26px,4.2vw,38px);line-height:1.08;font-weight:700;letter-spac
 (()=>{
 const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
 const rowsEl=$('#rows'),plot=$('#plot'),svg=$('#svg'),tip=$('#tip');
-const D=[...rowsEl.querySelectorAll('.row')].map(el=>({el,id:el.id,name:el.querySelector('.nm').textContent,sp:+el.dataset.sp,op:+el.dataset.op,pv:+el.dataset.pv,c:el.dataset.c,mi:el.querySelector('.mi').textContent,w1:el.querySelector('.w1').textContent,w2:el.querySelector('.w2').textContent,w3:el.querySelector('.w3').textContent}));
-D.forEach(d=>{d.ai=Math.floor((d.op+d.pv)/2+.5);d.tot=d.sp+d.ai});
-const chips=[...document.querySelectorAll('.cb')];
+const D=[...rowsEl.querySelectorAll('.row')].map(el=>({el,id:el.id,name:el.querySelector('.nm').textContent,op:+el.dataset.op,pv:+el.dataset.pv,c:el.dataset.c,mi:el.querySelector('.mi').textContent,w2:el.querySelector('.w2').textContent,w3:el.querySelector('.w3').textContent}));
+D.forEach(d=>{d.tot=d.op+d.pv});
+const drows=[...document.querySelectorAll('.drow')];
 const by=Object.fromEntries(D.map(d=>[d.id,d]));
 let sel='%%TOPID%%',hov=null,key='tot',PTS=[];
 const rank=(d,k)=>1+D.filter(o=>o[k]>d[k]).length;
 
 function card(){const d=by[sel];
   $('#c-rank').textContent='Rank '+rank(d,'tot')+' of '+D.length;$('#c-name').textContent=d.name;
-  $('#c-tot').textContent=d.tot;$('#c-sp').textContent=d.sp;$('#c-sp2').textContent=d.sp;$('#c-ai').textContent=d.ai;$('#c-op').textContent=d.op;$('#c-pv').textContent=d.pv;
-  $('#m-sp').style.width=d.sp+'%';$('#m-op').style.width=d.op+'%';$('#m-pv').style.width=d.pv+'%';$('#c-dot').style.background=d.c;
-  $('#c-mi').textContent=d.mi;$('#c-w1').textContent=d.w1;$('#c-w2').textContent=d.w2;$('#c-w3').textContent=d.w3}
+  $('#c-tot').textContent=d.tot;$('#c-op').textContent=d.op;$('#c-pv').textContent=d.pv;
+  $('#m-op').style.width=d.op+'%';$('#m-pv').style.width=d.pv+'%';$('#c-dot').style.background=d.c;
+  $('#c-mi').textContent=d.mi;$('#c-w2').textContent=d.w2;$('#c-w3').textContent=d.w3}
 function mark(){
   svg.querySelectorAll('.pt').forEach(g=>{g.classList.toggle('on',g.dataset.id===sel);g.classList.toggle('hv',g.dataset.id===hov)});
-  D.forEach(d=>{d.el.classList.toggle('on',d.id===sel);d.el.classList.toggle('hv',d.id===hov)});
-  chips.forEach(b=>{b.classList.toggle('on',b.dataset.id===sel);b.classList.toggle('hv',b.dataset.id===hov)})}
+  D.forEach(d=>{d.el.classList.toggle('on',d.id===sel);d.el.classList.toggle('hv',d.id===hov)})}
 function select(id){sel=id;card();mark()}
 function sortRows(){
   D.slice().sort((a,b)=>b[key]-a[key]||b.tot-a.tot||a.name.localeCompare(b.name)).forEach(d=>{rowsEl.appendChild(d.el);d.el.querySelector('.rk').textContent=rank(d,key)});
@@ -325,7 +325,7 @@ D.forEach(d=>{
   d.el.addEventListener('toggle',()=>{if(d.el.open){D.forEach(o=>{if(o!==d)o.el.open=false});select(d.id)}});
   d.el.addEventListener('pointerenter',()=>{hov=d.id;mark()});
   d.el.addEventListener('pointerleave',()=>{hov=null;mark()})});
-chips.forEach(b=>{b.addEventListener('click',()=>select(b.dataset.id));b.addEventListener('pointerenter',()=>{hov=b.dataset.id;mark()});b.addEventListener('pointerleave',()=>{hov=null;mark()})});
+drows.forEach(r=>r.addEventListener('toggle',()=>{if(r.open)drows.forEach(o=>{if(o!==r)o.open=false})}));
 
 const E=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
 const cv=document.createElement('canvas').getContext('2d');
@@ -372,7 +372,7 @@ function draw(){
       if(pick)break}
     if(pick)break}
     if(pick){placed.push(pick);p.lx=pick.x+1;p.ly=pick.y+h-3.5;p.lz=zone(pick.x+w/2,pick.y+h/2);p.ld=pick.far?[pick.x+w/2,pick.y+h/2]:null}});
-  PTS.forEach(p=>{const d=p.d,g=E('g',{class:'pt z-'+zone(p.x,p.y),'data-id':d.id,tabindex:0,role:'button','aria-label':d.name+': open '+d.op+', private '+d.pv+', who decides '+d.sp+', total '+d.tot});
+  PTS.forEach(p=>{const d=p.d,g=E('g',{class:'pt z-'+zone(p.x,p.y),'data-id':d.id,tabindex:0,role:'button','aria-label':d.name+': open '+d.op+', private '+d.pv+', total '+d.tot});
     if(p.ld)g.append(E('line',{x1:p.x,y1:p.y,x2:p.ld[0],y2:p.ld[1],class:'ld z-'+p.lz}));
     g.append(E('circle',{cx:p.x,cy:p.y,r:r+4.5,class:'halo'}),E('circle',{cx:p.x,cy:p.y,r,class:'dot',fill:d.c}));
     if(p.lx!=null)g.append(E('text',{x:p.lx,y:p.ly,class:'lab z-'+p.lz},d.name));
@@ -383,7 +383,7 @@ function draw(){
 
 function showTip(p){const d=p.d;tip.replaceChildren();
   const h=document.createElement('strong');h.textContent=d.name;tip.append(h);
-  [['ai',d.op,'Open'],['ai',d.pv,'Private'],['sp',d.sp,'Who decides'],['',d.tot,'Total']].forEach(([c,v,l])=>{const s=document.createElement('span'),i=document.createElement('i'),b=document.createElement('b');if(c)i.className=c;b.textContent=v;s.append(i,b,document.createTextNode(l));tip.append(s)});
+  [['ai',d.op,'Open'],['ai',d.pv,'Private'],['',d.tot,'Total']].forEach(([c,v,l])=>{const s=document.createElement('span'),i=document.createElement('i'),b=document.createElement('b');if(c)i.className=c;b.textContent=v;s.append(i,b,document.createTextNode(l));tip.append(s)});
   tip.hidden=false;const W=plot.clientWidth,tw=tip.offsetWidth,th=tip.offsetHeight;let y=p.y-th-14;if(y<0)y=p.y+16;
   tip.style.left=Math.max(4,Math.min(W-tw-4,p.x-tw/2))+'px';tip.style.top=y+'px'}
 function nearest(e){const b=svg.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=28;PTS.forEach(p=>{const q=Math.hypot(p.x-x,p.y-y);if(q<bd){bd=q;best=p}});return best}

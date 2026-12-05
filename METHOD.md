@@ -6,11 +6,9 @@ Three questions. One number each.
 flowchart LR
   Q1["Can you see it and take it?"] --> S1["Open, 0 to 100"]
   Q2["Can you run it where no one watches?"] --> S2["Private, 0 to 100"]
-  S1 --> A["AI for all, the average"]
+  S1 --> A["AI for all, 0 to 200"]
   S2 --> A
-  Q3["Who can overrule the boss?"] --> S3["Who decides, 0 to 100"]
-  A --> T["Total, 0 to 200"]
-  S3 --> T
+  Q3["Who can overrule the boss?"] --> S3["Who decides, 0 to 100, ranked on its own"]
 ```
 
 ## Open
@@ -68,12 +66,12 @@ Who can overrule or replace the person in charge?
 
 Evidence that counts: share classes, voting power, who names the board, whether the chair and the chief executive are one person, and what the board has done.
 
-## The totals
+## The two rankings
 
-| Number | How it is made |
+| Ranking | How it is made |
 |---|---|
-| AI for all | The average of Open and Private. Halves round up. |
-| Total | AI for all plus Who decides. The goal is 200. |
+| AI for all | Open plus Private. The goal is 200. |
+| Who decides | Its own score, ranked on its own. It is not added in. |
 
 ## Rules for every score
 

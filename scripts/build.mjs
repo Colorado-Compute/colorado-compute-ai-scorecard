@@ -5,7 +5,7 @@
 // Run: node scripts/build.mjs          (add --check to fail if a committed file is stale)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { bandLabel, esc, escAttr, load, longDate, ranked, root } from "./lib.mjs";
+import { bandLabel, esc, escAttr, load, longDate, ranked, rankedByPower, root } from "./lib.mjs";
 import { mapSvg } from "./map-svg.mjs";
 
 const check = process.argv.includes("--check");
@@ -42,12 +42,11 @@ const sources = (list) => {
 const why = (cls, icon, label, n, w, text, list) =>
   `<div><h3><svg class="ic ${cls}"><use href="#${icon}"/></svg>${label} <b>${n}</b></h3><p class="${w}">${esc(text)}</p>${sources(list)}</div>`;
 
-const row = (c) => `<details class="row" id="${c.id}" data-sp="${c.shared_power}" data-op="${c.open}" data-pv="${c.private}" data-c="${c.color}" style="--s:${c.shared_power};--a:${c.ai_for_all};--c:${c.color}">
-<summary><span class="rk">${c.rank}</span><span class="nm">${esc(c.name)}</span><span class="bar"><i class="sp"></i><i class="ai"></i></span><span class="n">${c.open}</span><span class="n">${c.private}</span><span class="n">${c.shared_power}</span><span class="tt">${c.total}</span><i class="chev"></i></summary>
+const row = (c) => `<details class="row" id="${c.id}" data-op="${c.open}" data-pv="${c.private}" data-c="${c.color}" style="--o:${c.open};--p:${c.private};--c:${c.color}">
+<summary><span class="rk">${c.rank}</span><span class="nm">${esc(c.name)}</span><span class="bar"><i class="op"></i><i class="pv"></i></span><span class="n">${c.open}</span><span class="n">${c.private}</span><span class="tt">${c.total}</span><i class="chev"></i></summary>
 <div class="more"><p class="mi">${esc(c.mission)}</p>
 <div class="whys">${why("ai", "i-open", "Open", c.open, "w2", c.open_why, c.sources.open)}
-${why("ai", "i-laptop", "Private", c.private, "w3", c.private_why, c.sources.private)}
-${why("sp", "i-many", "Who decides", c.shared_power, "w1", c.shared_power_why, c.sources.shared_power)}</div></div>
+${why("ai", "i-laptop", "Private", c.private, "w3", c.private_why, c.sources.private)}</div></div>
 </details>
 `;
 
@@ -59,19 +58,23 @@ const key = (bands, cls) =>
     })
     .join("");
 
-// The Who decides ladder: one rung per band, most shared power at the top.
-const spBands = data.scores.shared_power.bands;
-const ladder = spBands
+// Who decides: its own ranking, grouped by band, most shared power at the top.
+const power = rankedByPower(data.companies);
+const decides = data.scores.shared_power.bands
   .map((band, i) => ({ band, n: i + 1 }))
   .reverse()
   .map(({ band: [lo, hi, text], n }) => {
-    const here = rows.filter((c) => c.shared_power >= lo && c.shared_power <= hi).sort((a, b) => b.shared_power - a.shared_power || a.name.localeCompare(b.name));
-    const chips = here.length
-      ? here.map((c) => `<button type="button" class="cb" data-id="${c.id}" style="--c:${c.color}"><i></i>${esc(c.name)}<b>${c.shared_power}</b></button>`).join("")
-      : "<em>No company yet</em>";
-    const label = here.length || lo < 85 ? esc(text) : "The public decides";
-    return `    <div class="rung r${n}"><i></i><div class="rl"><b>${bandLabel([lo, hi])}</b><span>${label}</span></div><div class="rc">${chips}</div></div>
-`;
+    const here = power.filter((c) => c.shared_power >= lo && c.shared_power <= hi);
+    const head = `    <div class="rung r${n}"><i></i><div class="rl"><b>${bandLabel([lo, hi])}</b><span>${here.length || lo < 85 ? esc(text) : "The public decides"}</span></div>${here.length ? "" : "<em>No company yet</em>"}</div>\n`;
+    const list = here
+      .map(
+        (c) => `    <details class="drow" data-id="${c.id}" style="--s:${c.shared_power};--c:${c.color}">
+<summary><span class="rk">${c.rank}</span><span class="nm">${esc(c.name)}</span><span class="dbar"><i></i></span><span class="tt">${c.shared_power}</span><i class="chev"></i></summary>
+<div class="more"><p class="w1">${esc(c.shared_power_why)}</p>${sources(c.sources.shared_power)}</div>
+</details>\n`,
+      )
+      .join("");
+    return head + list;
   })
   .join("");
 
@@ -83,15 +86,12 @@ const fill = {
   KSP: key(data.scores.shared_power.bands, "sp"),
   KOP: key(data.scores.open.bands, "ai"),
   KPV: key(data.scores.private.bands, "ai"),
-  LADDER: ladder,
+  DECIDES: decides,
   TOPNAME: esc(top.name),
   TOPTOT: String(top.total),
-  TOPSP: String(top.shared_power),
-  TOPAI: String(top.ai_for_all),
   TOPOP: String(top.open),
   TOPPV: String(top.private),
   TOPMI: esc(top.mission),
-  TOPW1: esc(top.shared_power_why),
   TOPW2: esc(top.open_why),
   TOPW3: esc(top.private_why),
   TOPID: top.id,
@@ -107,20 +107,26 @@ const map = mapSvg(data.companies);
 if (map.unlabeled.length) throw new Error("build: no room on the map to label " + map.unlabeled.join(", "));
 write("assets/map.svg", map.svg);
 
-// 3. The README ranking table.
-const table = [
-  "| Rank | Company | Open | Private | AI for all | Who decides | Total |",
-  "|---:|---|---:|---:|---:|---:|---:|",
-  ...rows.map((c) => `| ${c.rank} | ${c.name} | ${c.open} | ${c.private} | ${c.ai_for_all} | ${c.shared_power} | **${c.total}** |`),
+// 3. The two README tables.
+const aiTable = [
+  "| Rank | Company | Open | Private | Total |",
+  "|---:|---|---:|---:|---:|",
+  ...rows.map((c) => `| ${c.rank} | ${c.name} | ${c.open} | ${c.private} | **${c.total}** |`),
 ].join("\n");
-const START = "<!-- ranking:start -->", END = "<!-- ranking:end -->";
+const powerTable = ["| Rank | Company | Who decides |", "|---:|---|---:|", ...power.map((c) => `| ${c.rank} | ${c.name} | **${c.shared_power}** |`)].join("\n");
 const readmePath = join(root, "README.md");
 if (existsSync(readmePath)) {
-  const readme = readFileSync(readmePath, "utf8");
-  const i = readme.indexOf(START), j = readme.indexOf(END);
-  if (i < 0 || j < i) throw new Error("build: README.md is missing the ranking markers");
-  const block = `${START}\n_${rows.length} companies. Scores as of ${date}._\n\n${table}\n`;
-  write("README.md", readme.slice(0, i) + block + readme.slice(j));
+  let readme = readFileSync(readmePath, "utf8");
+  for (const [name, body] of [
+    ["ranking", `_${rows.length} companies. Open plus Private, out of 200. Scores as of ${date}._\n\n${aiTable}`],
+    ["decides", powerTable],
+  ]) {
+    const START = `<!-- ${name}:start -->`, END = `<!-- ${name}:end -->`;
+    const i = readme.indexOf(START), j = readme.indexOf(END);
+    if (i < 0 || j < i) throw new Error(`build: README.md is missing the ${name} markers`);
+    readme = readme.slice(0, i) + `${START}\n${body}\n` + readme.slice(j);
+  }
+  write("README.md", readme);
 }
 
 if (check) {

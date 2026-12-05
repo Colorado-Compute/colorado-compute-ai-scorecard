@@ -6,18 +6,16 @@ import { fileURLToPath } from "node:url";
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const load = () => JSON.parse(readFileSync(join(root, "data", "scorecard.json"), "utf8"));
 
-// AI for all is the average of the two access scores, halves rounded up.
-export const aiForAll = (c) => Math.floor((c.open + c.private) / 2 + 0.5);
-// The total, out of 200, is AI for all plus Who decides.
-export const total = (c) => c.shared_power + aiForAll(c);
+// AI for all, out of 200, adds the two access scores. Who decides is ranked on its own.
+export const total = (c) => c.open + c.private;
 
-// Highest total first, ties in name order. Tied totals share a rank.
-export function ranked(companies) {
-  const rows = companies
-    .slice()
-    .sort((a, b) => total(b) - total(a) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
-  return rows.map((c) => ({ ...c, ai_for_all: aiForAll(c), total: total(c), rank: 1 + rows.filter((o) => total(o) > total(c)).length }));
+// Highest first, ties in name order. Tied values share a rank.
+function rankBy(companies, value) {
+  const rows = companies.slice().sort((a, b) => value(b) - value(a) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+  return rows.map((c) => ({ ...c, rank: 1 + rows.filter((o) => value(o) > value(c)).length }));
 }
+export const ranked = (companies) => rankBy(companies, total).map((c) => ({ ...c, total: total(c) }));
+export const rankedByPower = (companies) => rankBy(companies, (c) => c.shared_power);
 
 export function longDate(iso) {
   const [y, m, d] = iso.split("-").map(Number);
