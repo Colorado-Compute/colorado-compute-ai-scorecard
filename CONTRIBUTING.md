@@ -26,10 +26,13 @@ Copy an existing entry and fill in every field.
 | `id` | Lowercase letters and digits. Never changes. |
 | `name` | The name people use |
 | `color` | One brand color as hex. No logos. |
-| `open`, `private`, `shared_power` | Whole numbers inside a band in [`METHOD.md`](METHOD.md) |
+| `kind` | `maker`, `chips`, `cloud` or `tools`. See Kinds in [`METHOD.md`](METHOD.md) |
+| `open`, `private` | Whole numbers, 0 to 100, inside a band in [`METHOD.md`](METHOD.md) |
+| `votes`, `serves` | Whole numbers, 0 to 50, inside a band. `votes` is `null` when who holds the votes is not public |
+| `weights`, `training_data` | `"yes"`, `"partly"` or `"no"`. `null` when it has no model of its own |
 | `mission` | One sentence. What the company is trying to do. |
-| `open_why`, `private_why`, `shared_power_why` | One sentence each. Facts from your sources. |
-| `sources` | At least one per score |
+| `open_why`, `private_why`, `votes_why`, `serves_why` | One sentence each. Facts from your sources. |
+| `sources` | At least one per score, and one per tick that is not `null` |
 
 ## The rules
 

@@ -1,15 +1,42 @@
 # Method
 
-Three questions. One number each.
+Two scores. Each adds two halves.
 
 ```mermaid
 flowchart LR
   Q1["Can you see it and take it?"] --> S1["Open, 0 to 100"]
   Q2["Can you run it where no one watches?"] --> S2["Private, 0 to 100"]
-  S1 --> A["AI for all, 0 to 200"]
+  S1 --> A["Freedom formula, 0 to 200"]
   S2 --> A
-  Q3["Who can overrule the boss?"] --> S3["Who decides, 0 to 100, ranked on its own"]
+  Q3["How many people can overrule the boss?"] --> S3["Votes, 0 to 50"]
+  Q4["Who must the company serve?"] --> S4["Serves, 0 to 50"]
+  S3 --> B["Who decides, 0 to 100"]
+  S4 --> B
 ```
+
+## Kinds
+
+| Shape | Kind | What it sells |
+|---|---|---|
+| ● | Model makers | AI models |
+| ■ | Chip makers | The chips that run models |
+| ▲ | Clouds | Rented computers that run models |
+| ◆ | Tools | Software for building with models |
+
+Each company has one kind, its shape on the map. The ranking can show one kind at a time.
+
+A company with two lines of business takes the kind of the products its Open and Private scores rest on. When the two differ, the Private one decides.
+
+## Policy ticks
+
+Our policy: open weights and open training data. Two ticks show where each company stands.
+
+| Tick | ✓ | ◐ | ✗ |
+|---|---|---|---|
+| Weights | Its newest flagship weights download | Some models open, the newest closed | None open |
+| Training data | All of it published | Some of it published | None published |
+
+A company with no model of its own shows "·". Each tick needs a source, like a score.
 
 ## Open
 
@@ -62,27 +89,54 @@ Chip makers and clouds are scored on the means they give people to run a model i
 | Bottom left | **Locked** | Closed, and on their servers |
 | Bottom right | **Exposed** | Open, but not private. No one yet, because open weights can always be run in private. |
 
+**The goal** is the top band of both: Open 90 or more, Private 85 or more. A dashed ring marks it at the top right corner.
+
 ## Who decides
 
-Who can overrule or replace the person in charge?
+Two halves, 50 points each.
+
+### Votes
+
+How many people can overrule or replace the person in charge?
 
 | Score | What it means |
 |---|---|
-| 0 to 10 | One person holds the votes |
-| 15 to 20 | Two or three founders hold them |
-| 30 to 40 | A small inside group steers the board |
-| 50 | No owner, but the boss is hard to replace |
-| 65 to 80 | Widely held, and the board can replace the boss |
-| 85 to 100 | Nobody yet |
+| 0 to 5 | One person holds the votes |
+| 8 to 10 | Two or three founders hold them |
+| 15 to 20 | A small inside group steers the board |
+| 25 | No owner, but the boss is hard to replace |
+| 33 to 40 | Widely held, and the board can replace the boss |
+| 43 to 50 | Members or the public elect the board |
 
 Evidence that counts: share classes, voting power, who names the board, whether the chair and the chief executive are one person, and what the board has done.
 
+**"?"** when who holds the votes is not public. Who decides is then "?" too, and the company sorts last.
+
+### Serves
+
+Who must the company serve, by its charter and by who names its board?
+
+| Score | What it means |
+|---|---|
+| 0 to 10 | Its owners only |
+| 25 to 35 | A public purpose in its charter, enforced by its owners |
+| 40 to 45 | A public purpose enforced from outside, by a trust or nonprofit that names the board |
+| 50 | No owners, so it serves its members or the public |
+
+Evidence that counts: the charter, public benefit status, and who names the board. Public pledges do not count, because they bind no one.
+
 ## The two rankings
 
-| Ranking | How it is made |
-|---|---|
-| AI for all | Open plus Private. The goal is 200. |
-| Who decides | Its own score, ranked on its own. It is not added in. |
+| Ranking | How it is made | Goal |
+|---|---|---:|
+| Freedom formula | Open plus Private | 200 |
+| Who decides | Votes plus Serves | 100 |
+
+The two are never added together.
+
+## Our ties
+
+Colorado Compute's own ties to scored companies live in `ties` in [`data/scorecard.json`](data/scorecard.json). The page and the README show them.
 
 ## Rules for every score
 
@@ -95,6 +149,7 @@ Evidence that counts: share classes, voting power, who names the board, whether 
 | Name roles, not people | "Its founder", "its chief executive". This scores structures. |
 | No dashes | Use a comma or a period |
 | Date matters | When a fact changes, the score changes |
+| Unknown is "?" | Never a guess. Only Votes may be unknown. |
 
 ## What a score is not
 
@@ -103,3 +158,7 @@ It is not a rating of safety, product quality, ethics or any stock. A low score 
 ## Changing the method
 
 Open an issue first. A change to a band moves many companies at once, so it needs discussion before a pull request.
+
+| Date | Change | Issue |
+|---|---|---|
+| 2026-12-05 | Kinds, policy ticks, "?" for unknown votes, Who decides in two halves, "AI for all" renamed the freedom formula | [#1](../../issues/1) |
