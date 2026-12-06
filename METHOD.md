@@ -25,6 +25,8 @@ flowchart LR
 
 Each company has one kind, its shape on the map. The ranking can show one kind at a time.
 
+A company with two lines of business takes the kind of the products its Open and Private scores rest on. When the two differ, the Private one decides.
+
 ## Policy ticks
 
 Our policy: open weights and open training data. Two ticks show where each company stands.

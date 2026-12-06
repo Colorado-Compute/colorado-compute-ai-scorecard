@@ -34,15 +34,15 @@ _24 companies. Open plus Private, out of 200. Scores as of December 5, 2026. 10 
 | 3 | DeepSeek | ● Model makers | 85 | 80 | **165** | ✓ | ✗ |
 | 3 | Thinking Machines | ● Model makers | 85 | 80 | **165** | ✓ | ✗ |
 | 5 | Z.ai | ● Model makers | 75 | 80 | **155** | ✓ | ✗ |
-| 6 | Amazon | ▲ Clouds | 70 | 80 | **150** | ✓ | ✗ |
+| 6 | Amazon | ● Model makers | 70 | 80 | **150** | ✓ | ✗ |
 | 7 | Moonshot AI | ● Model makers | 65 | 80 | **145** | ✓ | ✗ |
 | 8 | Mistral | ● Model makers | 60 | 80 | **140** | ✓ | ✗ |
-| 9 | Alibaba | ▲ Clouds | 55 | 70 | **125** | ◐ | ✗ |
+| 9 | Alibaba | ● Model makers | 55 | 70 | **125** | ◐ | ✗ |
 | 10 | AMD | ■ Chip makers | 30 | 90 | **120** | ✓ | ◐ |
 | 10 | Apple | ● Model makers | 25 | 95 | **120** | ◐ | ✗ |
 | 10 | Google | ● Model makers | 45 | 75 | **120** | ◐ | ✗ |
 | 13 | Meta | ● Model makers | 55 | 50 | **105** | ◐ | ✗ |
-| 14 | Microsoft | ▲ Clouds | 25 | 70 | **95** | ◐ | ✗ |
+| 14 | Microsoft | ● Model makers | 25 | 70 | **95** | ◐ | ✗ |
 | 15 | Crusoe | ▲ Clouds | 10 | 75 | **85** | · | · |
 | 16 | Cloudflare | ▲ Clouds | 25 | 55 | **80** | ✓ | ✗ |
 | 16 | OpenAI | ● Model makers | 30 | 50 | **80** | ◐ | ✗ |
@@ -81,13 +81,13 @@ _Votes plus Serves, out of 100. "?" means who holds the votes is not public._
 | 15 | Oracle | 5 | 5 | **10** |
 | 16 | DeepSeek | 3 | 5 | **8** |
 | 16 | Meta | 3 | 5 | **8** |
-| 18 | SpaceX | 1 | 5 | **6** |
+| 16 | Thinking Machines | 3 | 5 | **8** |
+| 19 | SpaceX | 1 | 5 | **6** |
 | ? | ByteDance | ? | 5 | **?** |
 | ? | Crusoe | ? | 5 | **?** |
 | ? | Fireworks AI | ? | 5 | **?** |
 | ? | Moonshot AI | ? | 5 | **?** |
 | ? | OpenCode | ? | 5 | **?** |
-| ? | Thinking Machines | ? | 5 | **?** |
 <!-- decides:end -->
 
 ## Our ties
