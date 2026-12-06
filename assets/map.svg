@@ -17,7 +17,7 @@
 <text class="tick" x="32" y="38" text-anchor="end">100</text>
 <text class="axt" x="40" y="18">Private ↑</text>
 <text class="axt" x="864" y="632" text-anchor="end">Open →</text>
-<circle cx="864" cy="34" r="10" fill="none" stroke="#14171C" stroke-width="2" stroke-dasharray="3 3"><title>Goal: Open 100, Private 100</title></circle>
+<circle cx="864" cy="34" r="10" fill="none" stroke="#14171C" stroke-width="2" stroke-dasharray="3 3"><title>Goal: Open 90 or more, Private 85 or more</title></circle>
 <text class="axt" x="848" y="24" text-anchor="end">Goal</text>
 <text class="cap" x="50" y="54" fill="#14171C">Sealed</text>
 <text class="cap" x="819.056" y="54" fill="#14171C">Yours</text>

@@ -18,7 +18,7 @@ function sentence(who, key, t) {
   if (words > MAX_WORDS) fail(who, `${key} is ${words} words. The limit is ${MAX_WORDS}.`);
   if (!/[.]$/.test(t)) fail(who, `${key} must end with a period`);
   if (/[‒-―]/.test(t) || /\s-\s/.test(t)) fail(who, `${key} has a dash. Use a comma or a period.`);
-  if (/[.!?]\s+[A-Z]/.test(t.replace(/\b[A-Z]\.[a-z]/g, ""))) fail(who, `${key} must be one sentence`);
+  if (/[.!?]\s+[A-Z]/.test(t.replace(/\b[A-Z]\.[a-z]/g, "")) || t.includes(";")) fail(who, `${key} must be one sentence`);
 }
 
 function sourced(who, key, list) {

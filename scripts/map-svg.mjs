@@ -52,7 +52,7 @@ export function mapSvg(companies, kinds, { width = 880, height = 640 } = {}) {
   add(`<text class="axt" x="${m.l}" y="18">Private ↑</text>`);
   add(`<text class="axt" x="${R}" y="${H - 8}" text-anchor="end">Open →</text>`);
   // The goal: fully open and fully private, at the top right corner.
-  add(`<circle cx="${X(100)}" cy="${Y(100)}" r="10" fill="none" stroke="${COLORS.inkDark}" stroke-width="2" stroke-dasharray="3 3"><title>Goal: Open 100, Private 100</title></circle>`);
+  add(`<circle cx="${X(100)}" cy="${Y(100)}" r="10" fill="none" stroke="${COLORS.inkDark}" stroke-width="2" stroke-dasharray="3 3"><title>Goal: Open 90 or more, Private 85 or more</title></circle>`);
   add(`<text class="axt" x="${X(100) - 16}" y="${Y(100) - 10}" text-anchor="end">Goal</text>`);
 
   // Dots. Companies with the same two scores sit side by side.
